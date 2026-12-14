@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>相山之上 · 中山大学深圳校区三维漫游</title>
+<style>/* STYLE */</style></head>
+<body>
+<main aria-label="中山大学深圳校区三维场景"></main>
+<div id="markers"></div>
+<div class="ui">
+<header>
+ <div class="brand">
+ <svg viewBox="0 0 58 54" aria-hidden="true">
+  <path d="M2 48h54M5 45V31l6-3v-6l6-2v-5l12-10 12 10v5l6 2v6l6 3v14M29 5V1m-12 14h24M11 22h36M5 31h48M17 34v11m24-11v11M21 22q8-11 16 0M17 30q6-12 12 0 6-12 12 0M10 45v-8q1.5-4 3 0v8m32 0v-8q1.5-4 3 0v8M22 45v-8q1.5-5 3.5 0v8m2 0v-8q1.6-5 3.5 0v8m2 0v-8q1.6-5 3.5 0v8M19 51h20"/>
+ </svg>
+ <div><h1>中山大学深圳校区</h1><small>Sun Yat-sen University · Shenzhen</small></div>
+ </div>
+ <nav aria-label="显示设置" class="tools">
+  <button class="plain" id="clay" title="白模与彩色材质切换" aria-label="白模" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5m-9 5v10"/></svg><span>白模</span></button>
+  <button class="plain" id="tags" aria-pressed="false" title="显示或隐藏地标" aria-label="地标"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span>地标</span></button>
+  <button class="plain" id="sun" title="日景与暮色切换" aria-label="暮色" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 17h20M5 21h14M12 2v6m6.4-.4 1.7-1.7m-14.5 1.7L4 6m-1 6h1m16 0h1m-5 5a5 5 0 1 0-8 0"/></svg><span>暮色</span></button>
+  <button class="round" id="photo" title="保存当前画面" aria-label="保存当前画面"><svg viewBox="0 0 24 24"><path d="M2 8q0-2 2-2h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2Z"/><circle cx="12" cy="12.5" r="4"/></svg></button>
+  <button class="round" id="hide" title="隐藏界面，按 H 恢复" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/></svg></button>
+  <button class="round" id="about" title="模型说明" aria-label="模型说明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-4v.4"/></svg></button>
+ </nav>
+</header>
+<div class="rail">
+ <button class="compass round" title="切换到正北俯视" id="north" aria-label="正北俯视"><svg viewBox="0 0 40 40" style="stroke:none"><path fill="#e5ab68" d="M20 10 26 31 20 27Z"/><path fill="#fff9ed" d="M20 10 14 31 20 27Z"/><text fill="white" x="20" text-anchor="middle" y="9">N</text></svg></button>
+ <div class="zoom"><button id="plus" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><i></i><button id="minus" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
+ <button class="round" id="trees" title="隐藏或显示林木" aria-label="隐藏林木" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m12 2 6 8h-3l5 7H4l5-7H6l6-8Zm0 15v5"/></svg></button>
+ <button class="round" id="reset" title="返回南门中轴" aria-label="返回南门中轴"><svg viewBox="0 0 24 24"><path d="M2 11 12 3l10 8m-17-1v11h5v-7h4v7h5V10"/></svg></button>
+</div>
+<footer>
+ <div class="line">
+  <div class="meta"><span id="counter"></span><h2 id="place" aria-live="polite">南门中轴</h2><span id="tip">左键旋转　右键平移　滚轮缩放</span></div>
+  <button class="start" id="tour"><svg class="solid" viewBox="0 0 24 24"><path d="M5 3v18l16-9Z"/></svg>自动漫游<small>01:00</small></button>
+ </div>
+ <div class="dock">
+  <button class="switch round" id="prev" title="上一视角" aria-label="上一视角"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+  <nav id="strip" aria-label="视角列表"></nav>
+  <button class="switch round" id="next" title="下一视角" aria-label="下一视角"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+ </div>
+ <div class="player">
+  <button class="round" id="play" aria-label="暂停或继续"><svg class="solid" viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5Z"/></svg></button>
+  <time>00:00 / 01:00</time><input id="seek" type="range" min="0" max="60" step="0.05" aria-label="漫游进度">
+  <button class="plain" id="exit">退出漫游</button>
+ </div>
+</footer>
+</div>
+<button class="round" id="restore" title="显示界面" aria-label="显示界面"><svg viewBox="0 0 24 24"><path d="M3 8h5V3m8 0v5h5m0 8h-5v5m-8 0v-5H3"/></svg></button>
+<dialog>
+ <button class="round" id="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
+ <h2>相山之上</h2>
+ <p>中山大学深圳校区一期外观研究。本版按校方图纸与近年实拍重排生活园区，调整东园篮球场朝向、宿舍架空层、南门退界与校内路网。楼高、树种位置、桥跨和山体高差仍有估算。广场雕塑与远景街区为示意，未建室内和北侧规划楼宇。</p>
+ <h3>浏览校园</h3>
+ <p>拖动旋转，右键拖动平移，滚轮缩放。触屏用单指旋转、双指平移或缩放。点击地标可跳转。白模按钮可关闭建筑材质，树形按钮可隐藏林木。左右方向键切换视角，H 键隐藏界面。自动漫游提供实时无声预览。</p>
+ <h3>建模参考</h3>
+ <p><a target="_blank" rel="noreferrer" href="https://shenzhen.sysu.edu.cn/node/84">校园地图</a><a target="_blank" rel="noreferrer" href="https://shenzhen.sysu.edu.cn/campus/isuals">校区风景</a><a target="_blank" rel="noreferrer" href="https://pub-zhtb.hizh.cn/s/202306/19/AP648fc086e4b041bcf34b3d95.html">设计团队访谈</a><a target="_blank" rel="noreferrer" href="https://m.thepaper.cn/newsDetail_forward_29555326">立面实景</a><a target="_blank" rel="noreferrer" href="https://www.sysu.edu.cn/news/info/2171/507931.htm">宿舍层数</a></p>
+</dialog>
+<div id="load">中山大学深圳校区<small>正在构建山体、楼群与林木…</small></div>
+<script>/* APP */</script>
+</body></html>

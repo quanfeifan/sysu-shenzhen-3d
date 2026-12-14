@@ -1,0 +1,15 @@
+<section id="plan" class="section">
+<div class="row"><div><div class="label">SOUTH FRONTAGE　/　01 – 07</div><h2>从理学园到工学园</h2></div>
+<div class="options" id="planmode"><button data-map="0">上版</button><button data-map="1" aria-pressed="true">本版</button></div></div>
+<div class="tools"><div id="zones" role="group" aria-label="局部平面图"></div><div class="legend"><span>主体</span><span>运动场</span><span>车行道</span><span>围墙</span><span>沿墙步道</span></div></div>
+<canvas id="siteplan" aria-label="一期主要车行道与建筑基底相交检查示意图，正北朝上"></canvas>
+<div id="caption"></div>
+<p class="notes">本图正北朝上。围墙模型从南门校名墙延伸到相邻出入口，两翼合计约 763 米，包含校名墙。总图用于判断沿街走向，门前近照用于判断材质。远段的转角、实墙分布、柱距和植栽均为推定。长度取自模型。</p>
+<div class="inspect"><div><div class="label">WALK IN　/　SOUTH GATE</div><h2>沿着围墙走一段</h2><p>从理学园一侧向东走，或从工学园一侧回望校门。按 W 前进，拖动环视，按 M 可以换到 27、28、29 号地点。</p>
+<a class="action" href="./walk.html#26">西侧步道 ↗</a><a class="action" href="./walk.html#27">东侧步道 ↗</a><a class="action" href="./walk.html#28">走进南门 ↗</a></div>
+<a href="./stills/51 工学园沿街步道.jpg" target="_blank"><img loading="lazy" src="./stills/51 工学园沿街步道.jpg" alt="工学园一侧的栏杆、绿篱和步道"></a></div>
+</section>
+<style>
+#plan{margin-top:40px;border-top:1px solid var(--line);padding-top:26px}#plan h2{margin:5px 0;font-size:clamp(20px,2vw,32px)}#plan .tools,#zones,.legend{display:flex;gap:13px;flex-wrap:wrap;align-items:center}#plan .tools{justify-content:space-between;padding:12px 0}#zones button{border-bottom:2px solid transparent}#zones button[aria-pressed=true]{border-color:var(--pine);font-weight:700}#planmode button{font-size:14px;padding:6px 14px;border:1px solid var(--line);white-space:nowrap}#planmode button[aria-pressed=true]{background:var(--pine);color:#fff}#planmode{gap:0}.legend{font-size:12px}.legend span:before{display:inline-block;content:"";background:#b1664b;width:10px;height:10px;border-radius:2px;margin-right:5px}.legend span:nth-child(2):before{background:#6f9a77}.legend span:nth-child(3):before{background:#405d63}.legend span:nth-child(4):before{background:#b12f1d}.legend span:nth-child(5):before{background:#198270}#siteplan{width:100%;height:auto;display:block;border:1px solid var(--line);background:#eaece2}#caption{padding-top:11px;font-weight:bold;color:var(--pine)}.inspect{display:grid;grid-template-columns:1fr 1.25fr;align-items:center;margin:25px 0 42px;background:#e8ece1}.inspect>div{padding:clamp(18px,3vw,48px)}.inspect p{margin:14px 0;color:var(--muted)}.inspect a.action{display:inline-block;margin:6px 7px 0 0}.inspect img{display:block;width:100%}@media(max-width:850px){.inspect{display:flex;flex-direction:column-reverse}.inspect a.action{font-size:13px}#zones{gap:10px;font-size:13px}#planmode button{padding:6px 10px}#caption{font-size:14px}}
+@media(max-width:600px){#plan h2{font-size:17px}#planmode button{padding:5px 8px}.legend{gap:8px!important}.inspect a.action{padding:9px 10px}}
+</style>

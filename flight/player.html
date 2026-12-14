@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>飞越中深 · 中山大学深圳校区</title>
+<style>
+*{box-sizing:border-box}body{background:#0c191b;color:#fffbef;margin:0;font:15px/1.4 'Microsoft YaHei UI',sans-serif}
+main{width:min(94vw,1630px);margin:0 auto;padding:clamp(18px,3.3vh,44px) 0}header,footer,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding-bottom:20px;border-bottom:1px solid #48605e;margin-bottom:22px}
+h1{font:600 clamp(30px,3.25vw,52px) 'STZhongsong','SimSun',serif;letter-spacing:.09em;margin:0}small,em,time,.speed{font:12px/1.4 Consolas,monospace;letter-spacing:.09em;color:#b7cbc4}small{display:block;color:#ffbf71;margin-top:4px}em{color:#ffbf71}a{color:#d0e4db;text-decoration:none}
+#cinema{display:grid;grid-template-columns:minmax(0,1fr) clamp(238px,22vw,370px);gap:clamp(16px,2vw,32px);align-items:start}video{width:100%;display:block;aspect-ratio:16/9;background:black;object-fit:contain}
+section .flex{margin-top:20px;gap:6px}#label{font-size:18px;font-weight:500}button{font:inherit;color:inherit;background:transparent;border:none;cursor:pointer}
+nav{display:flex;flex-direction:column;gap:3px}
+nav button{display:flex;min-height:42px;align-items:center;gap:clamp(6px,.85vw,15px);text-align:left;padding:4px 4px 4px 9px;border-left:3px solid transparent;font-size:clamp(13px,1.03vw,17px)}
+nav img{width:26%;aspect-ratio:16/9;object-fit:cover}nav button[aria-current=true]{background:#243b39;border-color:#ffbf71;color:#ffdaaa}
+button:hover,a:hover{color:#ffbe76;background:#253a39}#progress{margin:16px 0 4px;background:#344643;height:3px}#progress i{display:block;background:#ffbf71;width:0;height:100%}
+.speed{border:1px solid #48605e;display:inline-flex;border-radius:4px;overflow:hidden}.speed button{padding:8px 12px}.speed button[aria-pressed=true]{color:#172a29;background:#fed9a0}
+footer{margin-top:25px;padding-top:15px;border-top:1px solid #354b4b;color:#a8c3bc;font-size:13px}footer a{padding:5px}
+@media(max-width:950px){#cinema{display:block}nav{margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}nav img{width:28%}main{width:95vw}header{margin-bottom:12px;padding-bottom:12px}header .spec{font-size:10px}#label{font-size:16px}footer{flex-wrap:wrap}}
+@media(max-width:610px){nav img{display:none}nav button{font-size:12px;padding:3px;gap:5px}time{font-size:10px}#label{font-size:14px}.speed button{padding:7px}small{font-size:10px}.spec{display:none}section .flex{margin-top:12px}footer{font-size:12px}nav{margin-top:12px}}
+</style></head><body><main>
+<header><div><h1>飞越中深</h1><small>中山大学深圳校区　 /　 VIRTUAL FPV</small></div>
+<div class="spec"><em>ONE TAKE　 /　 00:48</em><small>1080P　·　50 FPS　·　STEREO</small></div></header>
+<div id="cinema"><section><video src="./___FILE___" poster="___POSTER___" controls playsinline preload="metadata"></video>
+<div id="progress"><i></i></div>
+<div class="flex"><span id="label"></span><div class="speed" aria-label="播放速度"><button data-v=".5">0.5×</button><button data-v=".75">0.75×</button><button aria-pressed="true" data-v="1">1×</button></div></div>
+</section><nav aria-label="选择回看地点"></nav></div>
+<footer><span>三维校园模拟飞行　·　模型依据校园图和公开影像推定</span><a href="./___FILE___">单独播放 MP4 ↗</a></footer></main>
+<script>
+const v=document.querySelector('video'),stops=___STOPS___,nav=document.querySelector('nav'),opts=document.querySelectorAll('.speed button');
+const stamp=t=>'00:'+String(Math.floor(t)).padStart(2,'0');
+for(const [i,[t,name,src]] of stops.entries()){
+ const b=document.createElement('button');
+ b.innerHTML='<img src="'+src+'" alt=""><time>'+stamp(t)+'</time><span>'+name+'</span>';
+ b.onclick=()=>{v.currentTime=t;v.play().catch(()=>{})};nav.append(b)
+}
+for(const b of opts)b.onclick=()=>v.playbackRate=+b.dataset.v;
+v.onratechange=()=>opts.forEach(b=>b.setAttribute('aria-pressed',v.playbackRate===+b.dataset.v));
+let active=-1;
+function show(){
+ let t=v.currentTime,id=0;while(id<stops.length-1&&t>=stops[id+1][0])id++;
+ if(id!==active){active=id;Array.from(nav.children).forEach((b,k)=>b.setAttribute('aria-current',id===k));document.querySelector('#label').textContent=stops[id][1]}
+ document.querySelector('#progress i').style.width=Math.min(100,t/48*100)+'%'
+}
+v.ontimeupdate=v.onseeked=show;show()
+</script></body></html>

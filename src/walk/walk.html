@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>相山漫步 · 中山大学深圳校区</title>
+<!-- LICENSE -->
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#102e29;color:#fffdf6;font:14px "Microsoft Yahei",sans-serif;user-select:none;touch-action:none}
+main canvas{display:block;cursor:grab}main canvas:active{cursor:grabbing}
+header,footer,#hud,#load,#hint,#map,#pad,#run{position:fixed}header,footer{display:flex;left:24px;right:24px;align-items:center;gap:9px;pointer-events:none}
+header{top:22px}footer{bottom:22px;justify-content:center}button,.glass,#hint,#hud,#pad{color:inherit;font:inherit;border:1px solid #fff3;background:#0a2526d9;box-shadow:0 5px 28px #001b2429;backdrop-filter:blur(14px);border-radius:15px;padding:12px 16px}
+button{pointer-events:auto;cursor:pointer;transition:.18s}button:hover,button:focus-visible{background:#226457}button:focus{outline:none}
+h1{font:600 21px SimSun,serif;letter-spacing:2px;margin:0 0 6px}small{font:11px Georgia;letter-spacing:1px;color:#edcf90}
+#name{margin-right:auto}#sites{background:#f7e7be;color:#173934;font-weight:700}
+#map{top:116px;left:24px;width:154px;height:154px;border:3px solid #fbf8ebdb;border-radius:50%;box-shadow:0 4px 20px #061c243d;pointer-events:none}
+#hud{top:24px;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none}#meter{color:#f7d18a;margin-left:10px;font-weight:700}
+#hint{top:40%;left:50%;transform:translate(-50%,-50%);background:#113731ed;font-size:17px;pointer-events:none}
+#dot{position:fixed;left:50%;top:50%;width:6px;height:6px;transform:translate(-50%,-50%);border-radius:50%;background:white;box-shadow:0 0 2px 1px #182920a8;pointer-events:none}
+kbd{font:600 12px Arial;color:#ffe1a4}footer .glass{font-size:13px}
+dialog{border:1px solid #fff3;background:#102e2cf5;color:white;border-radius:24px;width:min(540px,92vw);padding:25px}
+dialog::backdrop{background:#0d201f88;backdrop-filter:blur(5px)}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:20px 0}#list button{text-align:left;background:#ffffff0d}#list button:hover{background:#347162}#list em{color:#fbce7d;font-style:normal;margin-right:10px}
+#close{float:right}p{color:#c0d5cb;font-size:13px;line-height:1.8}
+#load{inset:0;background:#123832;display:grid;place-content:center;text-align:center;line-height:2;z-index:10}
+#pad,#run{display:none}
+@media(max-width:900px){header{top:12px;left:12px;right:12px;gap:5px}button,.glass,#hud{padding:10px;font-size:12px}#map{left:14px;top:86px;width:103px;height:103px}#hud{top:86px;right:12px;left:auto;transform:none}footer .glass{display:none}h1{font-size:16px}small{font-size:9px}footer{bottom:12px}}
+@media(pointer:coarse){#pad{display:block;left:24px;bottom:28px;border-radius:50%;width:108px;height:108px;background:#12383166}#pad div{position:absolute;top:33px;left:33px;width:40px;height:40px;border-radius:100%;background:#fff9}#run{display:block;right:24px;bottom:38px;padding:20px}#lock,footer .glass{display:none}#run.on{background:#976425}}
+dialog{max-height:86dvh;overflow:auto}#list button{padding:11px 8px}#list button:hover{background:#27634f}#park{position:fixed;z-index:5;bottom:90px;left:50%;transform:translateX(-50%);background:#ffce72;color:#203a30;font-weight:bold;white-space:nowrap;box-shadow:0 5px 18px #0003}#park[hidden]{display:none}#list button:nth-child(n+13){color:#ffe6ad}#list button:nth-child(13):before{content:'东园  /  ';font-size:.75em}#list button:nth-child(20):before{content:'西园  /  ';font-size:.75em}@media(pointer:coarse){#park{bottom:148px}}</style></head><body><main></main>
+<header><div class="glass" id="name"><h1>相山漫步</h1><small>SYSU　/　深圳校区</small></div><button id="sun">暮色</button><button id="reset">归位 R</button><button id="sites">地点 M　·　0/29</button></header>
+<canvas id="map" width="320" height="320"></canvas>
+<div id="hud"><span id="goal"></span><span id="meter"></span></div><div id="dot"></div><div id="hint" hidden></div>
+<footer><div class="glass"><kbd>W A S D</kbd>　移动　　<kbd>Shift</kbd>　跑步　　拖动环视　　P 停取单车　　<kbd>Esc</kbd>　释放鼠标</div><button id="lock">鼠标自由环视</button></footer>
+<button hidden id="park">停放单车 P</button><div id="pad"><div></div></div><button id="run">跑步</button>
+<dialog><button id="close">返回</button><h1>校园足迹</h1><small>XIANGSHAN　/　FIELD NOTES</small><p>27–29 为南门步道与入校通道。13–26 为东西园宿舍。沿中间通道直走，靠近黄色车位时按 P 或点提示按钮停取单车。</p><div id="list"></div><p>选择一段路线，走进金色光圈即可盖章。也可以自由探索，靠近地标就会自动记录。数字键 1–9 可快速换地点。</p><p>电脑使用 WASD 或方向键移动，拖动画面转向。手机左手摇杆移动，右手滑动环视。按 R 回到本段起点。</p><button id="clear">重置足迹</button></dialog>
+<div id="load">中山大学深圳校区<br>正在铺设步道与构建碰撞网格…</div>
+<script>/*WALK*/</script></body></html>

@@ -1,0 +1,30 @@
+import fs from 'node:fs';
+import validator from 'gltf-validator';
+import {build} from 'esbuild';
+fs.mkdirSync('.work',{recursive:true});
+const path='dist/SYSU-Shenzhen.glb',bin=fs.readFileSync(path);
+const json=JSON.parse(bin.subarray(20,20+bin.readUInt32LE(12)).toString());
+const result=await validator.validateBytes(new Uint8Array(bin),{maxIssues:5000});
+const {numErrors,numWarnings,numInfos}=result.issues;
+const instances=json.nodes.filter(q=>q.extensions?.EXT_mesh_gpu_instancing);
+const trees=instances.reduce((n,q)=>n+json.accessors[q.extensions.EXT_mesh_gpu_instancing.attributes.TRANSLATION].count,0);
+const stats={size:bin.length,trees,nodes:json.nodes.length,groups:json.nodes.filter(n=>n.children).map(n=>n.name),images:json.images.length,materials:json.materials.length,numErrors,numWarnings,numInfos,info:[...new Set(result.issues.messages.map(m=>m.code))]};
+console.log(stats);
+if(numErrors||numWarnings)console.log(result.issues.messages.filter(m=>m.severity<=1).slice(0,5));
+let r=await build({stdin:{contents:`import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import * as T from 'three';
+window.test=async()=>{
+let b=await document.querySelector("input").files[0].arrayBuffer();
+let gltf=await new GLTFLoader().parseAsync(b,'');
+let trees=0,parts=0,tex=new Set(),scene=gltf.scene;
+scene.traverse(o=>{if(o.isInstancedMesh)trees+=o.count;
+if(o.isMesh){parts++;if(o.material.map)tex.add(o.material.map.uuid)}});
+let s=new T.Scene();s.add(scene,new T.HemisphereLight(0xf1faff,0xffe4c7,2.2));s.background=new T.Color(0xccdfeb);
+let sun=new T.DirectionalLight(0xffebd1,2.2);sun.position.set(-400,540,640);s.add(sun);
+let camera=new T.PerspectiveCamera(33,16/9,4,5000);camera.position.set(210,262,830);camera.lookAt(30,25,110);
+let renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setSize(960,540);document.body.appendChild(renderer.domElement);renderer.render(s,camera);
+return {trees,parts,textures:tex.size,triangles:renderer.info.render.triangles}
+}`,resolveDir:process.cwd()},bundle:true,write:false,minify:true});
+fs.writeFileSync('.work/load.html','<input type=file><script>'+r.outputFiles[0].text+'</script>');
+fs.writeFileSync('.work/glb-stats.json',JSON.stringify(stats,null,2));
+if(numErrors||numWarnings)process.exitCode=1;

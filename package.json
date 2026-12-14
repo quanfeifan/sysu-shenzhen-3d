@@ -1,0 +1,31 @@
+{
+  "name": "sysu-shenzhen-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "中山大学深圳校区三维重建、第一人称漫步与虚拟航拍",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node tests/check.mjs",
+    "test:walk": "python -X utf8 scripts/walk_test.py && python -X utf8 scripts/parking_test.py",
+    "test:roads": "python -X utf8 scripts/audit.py",
+    "glb": "python -X utf8 scripts/render.py glb && node tests/check-model.mjs",
+    "stills": "python -X utf8 scripts/render.py still",
+    "film": "python -X utf8 scripts/film.py",
+    "atlas": "python -X utf8 scripts/atlas.py",
+    "flight": "cd flight && node sample.mjs && python -X utf8 take.py height && python -X utf8 check.py stats && python -X utf8 take.py preview",
+    "rides": "cd rides && node build-ride.mjs && node build-chase.mjs && node build-east.mjs",
+    "build:all": "npm run build && npm run rides && cd flight && node build.mjs"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.10",
+    "gltf-validator": "^2.0.0-dev.3.10"
+  },
+  "optionalDependencies": {
+    "@ffmpeg-installer/win32-x64": "^4.1.0"
+  }
+}
